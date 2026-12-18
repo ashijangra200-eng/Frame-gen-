@@ -97,6 +97,9 @@ class CaptureService : Service() {
             projection = newProjection
             newProjection.registerCallback(object : MediaProjection.Callback() {
                 override fun onStop() {
+                    // The projection is already stopped by the system; clear it first
+                    // so cleanup does not attempt to stop it again from this callback.
+                    projection = null
                     stopCaptureResources()
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     stopSelf()
